@@ -1,22 +1,19 @@
-package com.example.crowthreads.controlador.juego;
+package com.example.crowthreads.controlador.juego
 
-import android.os.Bundle;
+import android.os.Bundle
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import com.example.crowthreads.R
+import com.google.android.material.button.MaterialButton
 
-import androidx.appcompat.app.AppCompatActivity;
+class ComoJugarActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.viata_como_se_juega)
 
-import com.example.crowthreads.R;
-import com.google.android.material.button.MaterialButton;
-
-public class ComoJugarActivity extends AppCompatActivity {
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.viata_como_se_juega);
-
-        MaterialButton btnVolver = findViewById(R.id.btn_volver_como_jugar);
+        val btnVolver = findViewById<MaterialButton?>(R.id.btn_volver_como_jugar)
         if (btnVolver != null) {
-            btnVolver.setOnClickListener(v -> finish());
+            btnVolver.setOnClickListener(View.OnClickListener { v: View? -> finish() })
         }
     }
 }
